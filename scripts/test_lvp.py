@@ -60,7 +60,7 @@ class Contacts(unittest.TestCase):
         self.assertEqual((src, p["owner"]["first"], p["manager"]["first"]), ("heuristic", "Sarah", "Tina"))
         self.assertIsNone(lvp.read_people("Glow", "Book your Botox today. Call Us.", "spa")[0]["owner"])
         card = "Our Team\nDana Van Holt, FNP\nFounder/Co-Owner\nFNP-BC Board Certified\nChris Ortega, AEMT\nOffice Supervisor"   # layout seen on a real med spa site
-        o = lvp.read_people("61Five", card, "spa")[0]["owner"]
+        o = lvp.read_people("Example Med Spa", card, "spa")[0]["owner"]
         self.assertEqual((o["first"], o["last"]), ("Dana", "Van Holt"))
 
 
