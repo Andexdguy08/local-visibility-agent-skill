@@ -1,0 +1,70 @@
+{
+  "name": "Med spa",
+  "business_noun": "spa",
+  "source_keywords": [
+    "med spa"
+  ],
+  "place_type_must_match": "spa|aesthetic|medical|skin|botox|laser|wellness|injector",
+  "rank_keywords": [
+    "med spa",
+    "botox"
+  ],
+  "points": [
+    [
+      "north",
+      0
+    ],
+    [
+      "southeast",
+      120
+    ],
+    [
+      "southwest",
+      240
+    ]
+  ],
+  "radius_km": 2.4,
+  "zoom": 14,
+  "top": 3,
+  "misses_to_qualify": 4,
+  "min_rating": 4.7,
+  "min_reviews": 30,
+  "accept_risky_email": false,
+  "_why": {
+    "floor": "below 4.7* / 30 reviews the business has a reviews problem, so 'great reviews, not found' would ring false",
+    "points": "Maps ranks by where the searcher stands; a city-wide rank is easy for an owner to dismiss",
+    "top": "the map pack shows 3; that is what most people tap",
+    "misses_to_qualify": "outside the top 3 in at least 4 of 6 searches",
+    "accept_risky_email": "catch-all/accept-all mailboxes can still bounce; off by default for cold on shared domains"
+  },
+  "sequence": [
+    {
+      "step": 1,
+      "delay_days": 1,
+      "thread": "new",
+      "subject": "{{v_keyword}} {searches|search} near {{company}}",
+      "body": "{{first_name}}, {someone|a local} searching \"{{v_keyword}}\" {{v_where}} {{company}} sees {{v_rivals}} first. Not you.\n\n{{v_contrast}}\n\nGoogle {doesn't|won't} rank the best {{noun}}. It ranks the {profile it understands best|clearest profile} {close to|near} the person searching, {and that part is fixable|and that's the part that can be fixed}.\n\nI {checked|ran} {{v_searches}} searches around you and you're outside the top 3 in {{v_misses}}. {Want me to send you the map?|Should I send you the map so you can see it?}\n\n{{sender_first_name}}"
+    },
+    {
+      "step": 2,
+      "delay_days": 4,
+      "thread": "reply",
+      "subject": "re: {{v_keyword}} {searches|search} near {{company}}",
+      "body": "{{first_name}}, {one more thing|a related point}.\n\n{More people now ask|A growing share of people ask} ChatGPT or Google's AI answer \"best {{v_keyword}} near me\" before they {ever open|even open} Maps. {Those answers pull from|Those answers lean on} the same signals: your profile, your reviews, what your site says, and who else mentions you.\n\n{When Maps can't place a {{noun}}, the AI usually can't either.|If Maps can't place you, the AI answer usually skips you too.}\n\n{Is anyone working on this for {{company}} right now?|Is someone already handling this for {{company}}?}\n\n{{sender_first_name}}"
+    },
+    {
+      "step": 3,
+      "delay_days": 9,
+      "thread": "new",
+      "subject": "{what moves|what changes} {{company}} on maps",
+      "body": "{{first_name}}, {the honest version|here's the honest version} of what gets a {{noun}} like yours into the top 3:\n\n— a profile Google can read: categories, services, photos and posts that match what people search\n— {a steady flow of new reviews|reviews that keep coming}, not a burst\n— your site and other local sites {saying the same thing about you|agreeing on who you are and where}\n\nIt's {slow work|not a quick switch}. The first changes show in weeks; the real movement takes about three months, {measured on the same map|and you'd see it on the same map} I checked.\n\n{Worth 15 minutes to walk through yours?|Want to go through your map together for 15 minutes?}\n\n{{sender_first_name}}"
+    },
+    {
+      "step": 4,
+      "delay_days": 16,
+      "thread": "reply",
+      "subject": "re: {what moves|what changes} {{company}} on maps",
+      "body": "{{first_name}}, closing the loop so I'm not in your inbox for no reason.\n\n{If this isn't a priority, a one-word \"no\" is enough and I'll stop.|If the timing's off, a one-word \"no\" is enough and I'll stop.}\n\n{The map of your {{v_searches}} searches is yours if you ever want it; just reply \"map\".|If you ever want the map of your {{v_searches}} searches, reply \"map\" and I'll send it.}\n\n{{sender_first_name}}"
+    }
+  ]
+}
